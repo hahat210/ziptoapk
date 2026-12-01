@@ -1,5 +1,5 @@
 {
-  "appName": "DHBT TEST",
-  "packageName": "com.polat.dhbttesti",
-  "permissions": ["INTERNET", "CAMERA"]
+  "appName": "PDF-Ci",
+  "packageName": "com.polat.pdfci",
+  "permissions": ["STORAGE", "CAMERA"]
 }
