@@ -1,0 +1,27 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+      - name: Zip varsa ac, proje klasorunu bul
+        run: |
+          if [ ! -f settings.gradle ]; then unzip -o ./*.zip -d proj; fi
+          D=$(dirname "$(find . -name settings.gradle | head -n1)")
+          echo "DIR=$D" >> "$GITHUB_ENV"
+      - name: Derle
+        run: cd "$DIR" && gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baykus-apk
+          path: '**/app-debug.apk'
