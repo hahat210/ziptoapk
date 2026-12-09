@@ -1,9 +1,0 @@
-{
-  "name": "ziptoapk",
-  "version": "1.0.0",
-  "private": true,
-  "dependencies": {
-    "adm-zip": "^0.5.16",
-    "fs-extra": "^11.3.0"
-  }
-}
