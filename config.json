@@ -1,5 +1,0 @@
-{
-  "appName": "PDF-Ci",
-  "packageName": "com.polat.pdfci",
-  "permissions": ["STORAGE", "CAMERA"]
-}
