@@ -1,0 +1,23 @@
+BAYKUŞ YARDIMCI - APK'YI NASIL ALIRSIN (ücretsiz)
+1) github.com'da ücretsiz hesap aç, "New repository" ile boş bir depo oluştur.
+2) Zipin içindeki TÜM dosya ve klasörleri depoya yükle (Add file > Upload files).
+   .github klasörü görünmüyorsa: Actions sekmesi > "set up a workflow yourself" deyip
+   .github/workflows/build.yml içeriğini yapıştır.
+3) Actions sekmesinde "Build APK" çalışır (~5 dk). Bitince Artifacts'tan apk dosyasını indir,
+   zip'ten çıkan app-debug.apk'yi telefona kur ("bilinmeyen kaynaklardan kurulum" iznini ver).
+
+NOT: Uygulamanın ana ekranı bir HTML dosyası: app/src/main/assets/index.html
+(tasarımı/yazıları buradan değiştirebilirsin).
+
+KULLANIM
+- Uygulamayı aç (mor baykuşlu ana ekran), sağlayıcıyı seç, API anahtarını yaz, Başlat'a bas.
+- 'Diğer uygulamaların üzerinde göster' ve ekran yakalama izinlerini ver.
+- Deneme uygulamanı aç. Ekranda mor baykuş durur:
+    dokun = ekranı oku ve cevapla | sürükle = taşı | uzun bas = kapat
+
+ÜCRETSİZ ANAHTAR
+- Gemini: aistudio.google.com > Get API key (kart gerekmez). Model: gemini-flash-latest
+- Groq: console.groq.com, Base URL: https://api.groq.com/openai/v1, görsel okuyan bir model adı.
+- OpenRouter: openrouter.ai, Base URL: https://openrouter.ai/api/v1, ":free" ile biten görsel modeller.
+
+Sadece kendi deneme/çalışma sınavların içindir.
