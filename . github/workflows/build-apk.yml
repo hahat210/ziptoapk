@@ -1,0 +1,73 @@
+name: Build Android APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Proje ve ikon konumunu bul
+        run: |
+          set -e
+          if [ -f index.html ] && [ -f apk-tools/customize_android.py ]; then
+            PROJ="$PWD"
+          else
+            ZIP=$(ls ./*.zip 2>/dev/null | head -n1)
+            [ -n "$ZIP" ] || { echo "Depoda ne proje dosyalari ne de zip var"; exit 1; }
+            mkdir -p _proj && unzip -oq "$ZIP" -d _proj
+            PROJ=$(realpath "$(dirname "$(find _proj -name index.html | head -n1)")")
+          fi
+          ICON=""
+          for f in "$PWD/icon.png" "$PROJ/icon.png"; do
+            if [ -f "$f" ]; then ICON="$f"; break; fi
+          done
+          echo "PROJ=$PROJ" >> "$GITHUB_ENV"
+          echo "ICON=$ICON" >> "$GITHUB_ENV"
+          echo "CAP=$GITHUB_WORKSPACE/_cap" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+
+      - name: Capacitor projesini hazirla
+        run: |
+          set -e
+          mkdir -p "$CAP/www"
+          cd "$PROJ"
+          for item in index.html manifest.json sw.js css js data assets; do
+            if [ -e "$item" ]; then cp -r "$item" "$CAP/www/"; fi
+          done
+          cd "$CAP"
+          echo '{"name":"zypher-stars","version":"1.0.0","private":true,"dependencies":{"@capacitor/android":"^6.2.0","@capacitor/cli":"^6.2.0","@capacitor/core":"^6.2.0"}}' > package.json
+          echo '{"appId":"com.zypherstars.game","appName":"Zypher Stars","webDir":"www","server":{"androidScheme":"https"},"android":{"backgroundColor":"#090d16"}}' > capacitor.config.json
+          npm install
+          npx cap add android
+
+      - name: Ikon, yatay ekran, tam ekran
+        run: python3 "$PROJ/apk-tools/customize_android.py"
+
+      - name: APK derle
+        run: |
+          set -e
+          cd "$CAP"
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/out/Zypher-Stars.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zypher-Stars-APK
+          path: out/Zypher-Stars.apk
