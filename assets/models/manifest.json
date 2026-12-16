@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "note": "Zypher Stars Çift Katmanlı 3D Model Manifesti. enableExternalGLB=true yapıldığında uyumlu CC0 GLB modelleri yüklenir ve otomatik Toon/Rim materyale dönüştürülür; internet yoksa veya dosya bulunamazsa Katman 2 (Yüksek Detaylı Prosedürel İskelet Rig) sıfır hatayla devreye girer.",
+  "enableExternalGLB": false,
+  "models": {
+    "tik": {
+      "source": "CC0 / Local Override (assets/models/tik.glb)",
+      "localPath": "./assets/models/tik.glb",
+      "cdnFallback": "",
+      "scale": 1.0,
+      "license": "CC0"
+    },
+    "vakvak": {
+      "source": "CC0 / Local Override (assets/models/vakvak.glb)",
+      "localPath": "./assets/models/vakvak.glb",
+      "cdnFallback": "",
+      "scale": 1.0,
+      "license": "CC0"
+    },
+    "mina": {
+      "source": "CC0 / Local Override (assets/models/mina.glb)",
+      "localPath": "./assets/models/mina.glb",
+      "cdnFallback": "",
+      "scale": 1.0,
+      "license": "CC0"
+    },
+    "blok": {
+      "source": "CC0 / Local Override (assets/models/blok.glb)",
+      "localPath": "./assets/models/blok.glb",
+      "cdnFallback": "",
+      "scale": 1.0,
+      "license": "CC0"
+    },
+    "zipzip": {
+      "source": "CC0 / Local Override (assets/models/zipzip.glb)",
+      "localPath": "./assets/models/zipzip.glb",
+      "cdnFallback": "",
+      "scale": 1.0,
+      "license": "CC0"
+    },
+    "pamuk": {
+      "source": "CC0 / Local Override (assets/models/pamuk.glb)",
+      "localPath": "./assets/models/pamuk.glb",
+      "cdnFallback": "",
+      "scale": 1.0,
+      "license": "CC0"
+    },
+    "civata": {
+      "source": "CC0 / Local Override (assets/models/civata.glb)",
+      "localPath": "./assets/models/civata.glb",
+      "cdnFallback": "",
+      "scale": 1.0,
+      "license": "CC0"
+    },
+    "feri": {
+      "source": "CC0 / Local Override (assets/models/feri.glb)",
+      "localPath": "./assets/models/feri.glb",
+      "cdnFallback": "",
+      "scale": 1.0,
+      "license": "CC0"
+    }
+  }
+}
