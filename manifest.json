@@ -1,0 +1,17 @@
+{
+  "name": "Zypher Stars — 3D Arena Savaşı",
+  "short_name": "Zypher Stars",
+  "description": "Android ve Web için 60 FPS 3D stilize arena savaş oyunu.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#090d16",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231d4ed8'/%3E%3Cpolygon points='96,24 118,72 170,78 130,114 142,166 96,138 50,166 62,114 22,78 74,72' fill='%23facc15' stroke='%23090d16' stroke-width='10' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

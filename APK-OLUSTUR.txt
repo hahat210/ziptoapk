@@ -1,0 +1,20 @@
+ZYPHER STARS - APK OLUSTURMA (GitHub, ucretsiz)
+
+1) github.com'da hesap ac, "New repository" ile bos bir depo olustur (Private olabilir).
+2) Bu zipin KENDISINI depoya yukle (Add file > Upload files > zip > Commit changes).
+   Istersen icon.png'yi de zipin yanina, deponun ana dizinine yukle: o kullanilir.
+   (Zipin icinde de hazir bir icon.png var, kendi ikonunla degistirebilirsin.)
+3) Actions sekmesi > "set up a workflow yourself" > icindekileri silip
+   .github/workflows/build-apk.yml dosyasinin icerigini yapistir > Commit changes.
+   (Klasorleri aynen yukleyebiliyorsan bu adim gerekmez, .github zaten zipte var.)
+4) Actions'ta "Build Android APK" calisir (~6-8 dk). Yesil tik olunca ustune tikla,
+   en alttaki Artifacts'tan Zypher-Stars-APK'yi indir, icindeki Zypher-Stars.apk'yi telefona kur.
+
+ICON: icon.png kare olmali (tercihen 1024x1024, PNG). Ana dizine koyman yeterli.
+NOT: Oyun three.js'i internetten (cdn.jsdelivr.net) ve Firebase'i internetten yukler; internet gerekir.
+
+IZINLER (otomatik eklenir)
+- INTERNET: Firebase canli coklu oyuncu ve three.js icin
+- ACCESS_NETWORK_STATE: baglanti durumu icin
+- VIBRATE: titresim (navigator.vibrate) icin
+Kamera, mikrofon, konum, depolama gibi izinler oyunda kullanilmadigi icin istenmez.
